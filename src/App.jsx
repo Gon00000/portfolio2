@@ -12,7 +12,6 @@ const info = {
   name: "Psalmer Gon Clarabal",
   title: "Web Developer",
   intro: "Building simple solutions for complex problems.",
-  <TypewriterQuote />
   photo: profile,
 
   about: [
