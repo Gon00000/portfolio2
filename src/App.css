@@ -239,3 +239,35 @@ a { color: #f0f0f0; }
 @media (prefers-reduced-motion: reduce) {
   .page h1::after { animation: none; }
 }
+.page h1,
+.page h2 {
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+
+nav {
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 10px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+nav::-webkit-scrollbar {
+  display: none;
+}
+
+nav button {
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.page {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
