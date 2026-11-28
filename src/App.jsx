@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import TypewriterQuote from "./TypewriterQuote";
 import ParticlesBackground from "./ParticlesBackground";
 import profile from "./assets/profile.webp";
 import proj1 from "./assets/proj1.jpg";
