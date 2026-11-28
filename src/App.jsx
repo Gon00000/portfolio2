@@ -3,6 +3,7 @@ import ParticlesBackground from "./ParticlesBackground";
 import profile from "./assets/profile.webp";
 import proj1 from "./assets/proj1.jpg";
 import proj2 from "./assets/proj2.jpg";
+import proj3 from "./assets/proj3.jpg";
 import "./App.css";
 import Contact from "./Contact";
 
@@ -19,6 +20,13 @@ const info = {
 ],
 
   works: [
+    {
+  title: "Stockroom",
+  description:
+    "A warehouse inventory system that tracks stock levels, reorder points, and low or out-of-stock alerts, with search, filters, and quick stock adjustments.",
+  image: proj3,
+  link: "https://inventory-app-umber-three.vercel.app/",
+},
     {
       title: "TODO-App",
       description:
