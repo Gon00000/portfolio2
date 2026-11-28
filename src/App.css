@@ -199,3 +199,43 @@ a { color: #f0f0f0; }
   opacity: 0.6;
   cursor: not-allowed;
               }
+.page h1 {
+  font-family: "Courier New", Consolas, monospace;
+  color: #5ec8ff;
+  text-transform: lowercase;
+  font-weight: bold;
+}
+
+.page h1::before {
+  content: "> ";
+}
+
+.page h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 6px;
+  background: #5ec8ff;
+  vertical-align: -0.12em;
+  animation: blink 1s infinite;
+}
+
+.page h2 {
+  font-family: "Courier New", Consolas, monospace;
+  color: rgba(240, 240, 240, 0.7);
+  font-weight: normal;
+}
+
+.page h2::before {
+  content: "// ";
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page h1::after { animation: none; }
+}
