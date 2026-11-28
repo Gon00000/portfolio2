@@ -58,8 +58,7 @@ export default function App() {
   const start = useRef(null);
   const last = pages.length - 1;
 
-  // Zoom tunnel: the old page zooms toward you and fades out,
-  // the next page grows in from the distance.
+  
   function render() {
     const track = trackRef.current;
     if (!track) return;
