@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import TypewriterQuote from "./TypewriterQuote";
 import ParticlesBackground from "./ParticlesBackground";
 import profile from "./assets/profile.webp";
 import proj1 from "./assets/proj1.jpg";
@@ -7,6 +6,7 @@ import proj2 from "./assets/proj2.jpg";
 import proj3 from "./assets/proj3.jpg";
 import "./App.css";
 import Contact from "./Contact";
+import TypewriterQuote from "./TypewriterQuote";
 
 const info = {
   name: "Psalmer Gon Clarabal",
