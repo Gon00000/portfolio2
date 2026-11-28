@@ -189,6 +189,7 @@ export default function App() {
             <h1>{info.name}</h1>
             <h2>{info.title}</h2>
             <p>{info.intro}</p>
+            <TypewriterQuote /> 
           </section>
 
           <section className="page">
