@@ -13,20 +13,20 @@ const info = {
   intro: "Building simple solutions for complex problems.",
   photo: profile,
 
- about: [
-  "I'm Psalmer G. Clarabal, a web developer and college student who enjoys turning ideas into working websites and apps.",
-  "I build with React and JavaScript, and I've worked on both web and mobile projects, including a todo app and Gakupres, a student attendance tracker built with my group.",
-  "I'm always learning, whether that's cleaner code, better designs, or new tools. I'm looking for opportunities where I can grow and help build useful systems.",
-],
+  about: [
+    "I'm Psalmer G. Clarabal, a web developer and college student who enjoys turning ideas into working websites and apps.",
+    "I build with React and JavaScript, and I've worked on both web and mobile projects, including a todo app and Gakupres, a student attendance tracker built with my group.",
+    "I'm always learning, whether that's cleaner code, better designs, or new tools. I'm looking for opportunities where I can grow and help build useful systems.",
+  ],
 
   works: [
     {
-  title: "Stockroom",
-  description:
-    "A warehouse inventory system that tracks stock levels, reorder points, and low or out-of-stock alerts, with search, filters, and quick stock adjustments.",
-  image: proj3,
-  link: "https://inventory-app-umber-three.vercel.app/",
-},
+      title: "Stockroom",
+      description:
+        "A warehouse inventory system that tracks stock levels, reorder points, and low or out-of-stock alerts, with search, filters, and quick stock adjustments.",
+      image: proj3,
+      link: "https://inventory-app-umber-three.vercel.app/",
+    },
     {
       title: "TODO-App",
       description:
@@ -42,20 +42,60 @@ const info = {
       link: "https://expo.dev/accounts/gakupres/projects/gakupres/builds/a76594a8-4af7-403a-9240-d5dc8a527666",
     },
   ],
-
 };
 
 const pages = ["Home", "About Me", "Works", "Contact"];
 
 const HIDE_MENU_AFTER = 3000;
+const DURATION = 520;
 
 export default function App() {
   const [current, setCurrent] = useState(0);
-  const [dragX, setDragX] = useState(0);
-  const [dragging, setDragging] = useState(false);
+  const [showMenu, setShowMenu] = useState(true);
+  const trackRef = useRef(null);
+  const pos = useRef(0);
+  const raf = useRef(null);
   const start = useRef(null);
   const last = pages.length - 1;
-  const [showMenu, setShowMenu] = useState(true);
+
+  // Zoom tunnel: the old page zooms toward you and fades out,
+  // the next page grows in from the distance.
+  function render() {
+    const track = trackRef.current;
+    if (!track) return;
+    [...track.children].forEach((page, i) => {
+      const d = i - pos.current;
+      const a = Math.min(1, Math.abs(d));
+      const incoming = d > 0;
+      page.style.transform = `scale(${incoming ? 1 - a * 0.5 : 1 + a * 0.7})`;
+      page.style.opacity = 1 - a;
+      page.style.zIndex = incoming ? 1 : 2;
+      page.style.visibility = Math.abs(d) >= 1 ? "hidden" : "visible";
+      page.style.pointerEvents = Math.abs(d) < 0.5 ? "auto" : "none";
+    });
+  }
+
+  function goTo(index) {
+    const to = Math.max(0, Math.min(last, index));
+    cancelAnimationFrame(raf.current);
+    const from = pos.current;
+    const t0 = performance.now();
+    setCurrent(to);
+
+    function step(now) {
+      const k = Math.min(1, (now - t0) / DURATION);
+      const eased = 1 - Math.pow(1 - k, 3);
+      pos.current = from + (to - from) * eased;
+      render();
+      if (k < 1) raf.current = requestAnimationFrame(step);
+    }
+    raf.current = requestAnimationFrame(step);
+  }
+
+  useEffect(() => {
+    render();
+    return () => cancelAnimationFrame(raf.current);
+  }, []);
 
   useEffect(() => {
     let timer;
@@ -75,7 +115,15 @@ export default function App() {
 
   function onTouchStart(e) {
     const t = e.touches[0];
-    start.current = { x: t.clientX, y: t.clientY, time: Date.now(), dir: null };
+    cancelAnimationFrame(raf.current);
+    start.current = {
+      x: t.clientX,
+      y: t.clientY,
+      time: Date.now(),
+      dir: null,
+      base: pos.current,
+      dx: 0,
+    };
   }
 
   function onTouchMove(e) {
@@ -90,25 +138,27 @@ export default function App() {
     }
     if (s.dir !== "x") return;
 
-    const atEdge = (current === 0 && dx > 0) || (current === last && dx < 0);
-    setDragging(true);
-    setDragX(atEdge ? dx / 3 : dx);
+    s.dx = dx;
+    let p = s.base - dx / window.innerWidth;
+    if (p < 0) p = p / 3;
+    if (p > last) p = last + (p - last) / 3;
+    pos.current = p;
+    render();
   }
 
   function onTouchEnd() {
     const s = start.current;
     start.current = null;
-    if (s && s.dir === "x") {
-      const quick = Date.now() - s.time < 300;
-      const farEnough = Math.abs(dragX) > window.innerWidth * 0.2;
-      if (dragX < 0 && (farEnough || (quick && dragX < -30))) {
-        setCurrent(Math.min(current + 1, last));
-      } else if (dragX > 0 && (farEnough || (quick && dragX > 30))) {
-        setCurrent(Math.max(current - 1, 0));
-      }
+    if (!s || s.dir !== "x") return;
+
+    const base = Math.round(s.base);
+    const quick = Date.now() - s.time < 300;
+    const farEnough = Math.abs(s.dx) > window.innerWidth * 0.2;
+    let target = base;
+    if (farEnough || (quick && Math.abs(s.dx) > 30)) {
+      target = base + (s.dx < 0 ? 1 : -1);
     }
-    setDragging(false);
-    setDragX(0);
+    goTo(target);
   }
 
   return (
@@ -118,7 +168,7 @@ export default function App() {
         {pages.map((page, i) => (
           <button
             key={page}
-            onClick={() => setCurrent(i)}
+            onClick={() => goTo(i)}
             className={current === i ? "active" : ""}
           >
             {page}
@@ -133,13 +183,7 @@ export default function App() {
         onTouchEnd={onTouchEnd}
         onTouchCancel={onTouchEnd}
       >
-        <div
-          className="track"
-          style={{
-            transform: `translateX(calc(-${current * 100}% + ${dragX}px))`,
-            transition: dragging ? "none" : undefined,
-          }}
-        >
+        <div className="track" ref={trackRef}>
           <section className="page">
             <h1>{info.name}</h1>
             <h2>{info.title}</h2>
