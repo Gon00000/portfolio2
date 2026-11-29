@@ -7,6 +7,7 @@ import proj3 from "./assets/proj3.jpg";
 import "./App.css";
 import Contact from "./Contact";
 import TypewriterQuote from "./TypewriterQuote";
+import Loader from "./Loader";
 
 const info = {
   name: "Psalmer Gon Clarabal",
