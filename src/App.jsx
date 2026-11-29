@@ -165,6 +165,7 @@ export default function App() {
   return (
     <div className="app">
       <ParticlesBackground />
+        <Loader />
       <nav className={showMenu ? "" : "hidden"}>
         {pages.map((page, i) => (
           <button
