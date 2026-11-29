@@ -271,3 +271,39 @@ nav button {
 .page::-webkit-scrollbar {
   display: none;
 }
+.site-footer {
+  margin-top: 40px;
+  padding-bottom: 24px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(240, 240, 240, 0.3);
+  border-radius: 999px;
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.footer-pill:hover {
+  border-color: #5ec8ff;
+  color: #5ec8ff;
+}
+
+.footer-copy {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  color: rgba(240, 240, 240, 0.6);
+}
