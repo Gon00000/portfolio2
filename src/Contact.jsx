@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import Footer from "./Footer";
 
 const Contact = ({ info }) => {
   const [formData, setFormData] = useState({
@@ -93,7 +94,7 @@ const Contact = ({ info }) => {
           {isLoading ? "Sending..." : "Send"}
         </button>
       </form>
-
+      <Footer />
     </section>
   );
 };
